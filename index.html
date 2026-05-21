@@ -1,1 +1,703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Русская баня в Джигояс</title>
+  <meta name="description" content="Русская баня в Джигояс: вода, огонь, дерево и полная перезагрузка тела." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #163d20;
+      --green-soft: #e8efe4;
+      --cream: #f7f1e7;
+      --paper: #fffaf0;
+      --text: #111111;
+      --muted: #383838;
+      --line: #eadfce;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .hero {
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(247,241,231,.98) 0%, rgba(247,241,231,.82) 36%, rgba(247,241,231,.18) 64%, rgba(247,241,231,.04) 100%),
+        url('https://s10.iimage.su/s/19/gbGEUIuxdn1qHvmcCbhUMEFr0wFb1smVJHPo3MIiT.png') right center / cover no-repeat;
+      border-bottom: 8px solid #fff;
+    }
+
+    .wrap {
+      width: min(100% - 64px, 1180px);
+      margin: 0 auto;
+    }
+
+    .hero-content {
+      max-width: 520px;
+      padding: 54px 0 44px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(40px, 5vw, 62px);
+      line-height: .98;
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      margin: 0 0 24px;
+      color: var(--green);
+      font-size: 21px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 430px;
+      margin: 0 0 24px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 30px;
+      border-radius: 4px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      border: 0;
+    }
+
+    section {
+      background: var(--paper);
+      border-bottom: 8px solid #fff;
+      padding: 26px 0;
+    }
+
+    .section-title {
+      margin: 0 0 22px;
+      text-align: center;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.38fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .about-text h2 {
+      margin: 0 0 18px;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .about-text p { margin: 0 0 14px; }
+
+    .elements-title {
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .elements {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: #f4ecdf;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 1px 0 rgba(0,0,0,.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .water-card img {
+      height: 180px;
+      transform: none;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .card-body {
+      padding: 16px 18px 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      text-align: center;
+      color: var(--green);
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .card p { margin: 0; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step h3 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 42px;
+      margin: 0;
+      color: var(--green);
+      font-size: 18px;
+      line-height: 1.15;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 3px solid var(--green);
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .step img {
+      width: 100%;
+      height: 178px;
+      object-fit: cover;
+    }
+
+    .step .card-body { padding-top: 14px; }
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .review {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px;
+      align-items: start;
+      background: #fff9ef;
+      padding: 0;
+    }
+
+    .review img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .review p {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    .review b {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+
+    .location-booking {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .map-card {
+      overflow: hidden;
+      min-height: 340px;
+      border-radius: 4px;
+      background: #f5eddf;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 340px;
+      border: 0;
+      display: block;
+    }
+
+    .map-address {
+      padding: 18px 20px 20px;
+      background: #f5eddf;
+    }
+
+    .map-address h3 {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+
+    .map-address p {
+      margin: 0 0 10px;
+    }
+
+    .map-address ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .map-address li {
+      margin-bottom: 6px;
+    }
+
+    .info-card {
+      position: relative;
+      min-height: 280px;
+      padding: 20px 22px;
+      background: #f5eddf;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 16px;
+      color: var(--green);
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .info-card li { margin-bottom: 8px; }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+      align-items: start;
+    }
+
+    .price-icon {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 3px;
+      color: var(--green);
+      font-size: 22px;
+      line-height: 1;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+
+    .price-content {
+      line-height: 1.35;
+    }
+
+    .price-content b {
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .map-bg {
+      background:
+        linear-gradient(rgba(245,237,223,.72), rgba(245,237,223,.92)),
+        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80') center/cover;
+    }
+
+    .contact-bg {
+      background:
+        linear-gradient(rgba(245,237,223,.82), rgba(245,237,223,.92)),
+        url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80') center/cover;
+    }
+
+    .contact-line {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .contact-bg p {
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: 15px;
+      flex: 0 0 30px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    details {
+      background: #f5eddf;
+      border-radius: 5px;
+      padding: 18px 20px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 900;
+      color: var(--green);
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    details p { margin: 12px 0 0; }
+
+    .bottom-cta {
+      text-align: center;
+      padding: 36px 0 44px;
+    }
+
+    .bottom-cta p {
+      max-width: 640px;
+      margin: 0 auto 22px;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 20px 0 30px;
+      background: #fff;
+      text-align: center;
+      color: #555;
+      font-size: 13px;
+    }
+
+    @media (max-width: 1050px) {
+      .about-grid,
+      .info-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .reviews { grid-template-columns: 1fr; }
+      .review { grid-template-columns: 180px 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 28px, 1180px); }
+      .hero {
+        min-height: auto;
+        background:
+          linear-gradient(rgba(247,241,231,.9), rgba(247,241,231,.9)),
+          url('https://s10.iimage.su/s/19/gbGEUIuxdn1qHvmcCbhUMEFr0wFb1smVJHPo3MIiT.png') center/cover;
+      }
+      .hero-content { padding: 42px 0; }
+      h1 { font-size: 42px; }
+      .about-text h2, .section-title { font-size: 29px; text-align: left; }
+      .elements, .steps, .faq-grid { grid-template-columns: 1fr; }
+      .review { grid-template-columns: 1fr; }
+      .review img { width: 100%; height: 220px; }
+      .card img, .step img { height: 210px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-content">
+        <h1>Русская баня<br>в Джигояс</h1>
+        <h2>Вода, огонь, дерево и твоё тело</h2>
+        <p><b>Это не сложно. Это очень просто. И это работает.</b></p>
+        <p>Русская традиция, которой тысяча лет, пришла в Бразилию. И она работает точно так же, как работала в России, в Гайане, в Мексике. Потому что это просто. Потому что это естественно.</p>
+        <a class="btn" href="https://wa.me/79186983093?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D0%B5%D0%B0%D0%BD%D1%81%20%D0%B2%20%D0%B1%D0%B0%D0%BD%D0%B5" target="_blank">Забронировать сеанс</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-text">
+          <h2>Это не парилка в спа-центре.<br>Это традиция, которая работает.</h2>
+          <p>Когда-то в России в каждом доме была баня. Не потому что богатые строили, а потому что холодная погода требовала тепла, а организм требовал очищения.</p>
+          <p>Баня стала центром жизни. Здесь рожались дети. Здесь лечили болезни. Здесь собирались люди.</p>
+          <p>И это не магия. Это физиология.</p>
+          <p>Когда ты заходишь в горячую комнату, твоя кровь ускоряется, поры открываются, токсины выходят через пот.</p>
+          <p>Когда ты прыгаешь в холодную воду, сосуды сокращаются, организм закаляется, иммунитет усиливается.</p>
+          <p>Когда ты выходишь из баньки, ты другой человек. Тело лёгкое. Голова ясная. Душа открыта.</p>
+          <p>И вот что самое важное: это работает везде. Потому что это работает с человеческим телом, а человеческое тело везде одинаковое.</p>
+        </div>
+
+        <div>
+          <h2 class="elements-title">Три ключевых элемента:</h2>
+          <div class="elements">
+            <article class="card">
+              <img src="https://s10.iimage.su/s/19/g16lVjZxl7TT7d4oRg18SzLnULXJ9dPe7ig4udDW3.png" alt="Огонь и печь в русской бане">
+              <div class="card-body">
+                <h3>Огонь</h3>
+                <p>Печь из дерева, температура пятьдесят-шестьдесят градусов. Это не экстрим. Это мягко. Это естественно. Ваша кровь ускоряется, лимфа прочищается, боли отступают.</p>
+              </div>
+            </article>
+            <article class="card water-card">
+              <img src="https://s10.iimage.su/s/19/guKZk4Dxw5THBln3sAz8WBGIfBhgHELzQy2dVcBIn.png" alt="Вода и охлаждение после бани">
+              <div class="card-body">
+                <h3>Вода</h3>
+                <p>После жара — контраст. Холодный чан или водоём. Это стирает границу между вами и природой. Сосуды укрепляются, иммунитет растёт.</p>
+              </div>
+            </article>
+            <article class="card">
+              <img src="https://s10.iimage.su/s/19/gaZWB8bxVOfcETVLyRs8AoPMIVzfySdmHZ1LFBvwv.png" alt="Дерево и веники в русской бане">
+              <div class="card-body">
+                <h3>Дерево</h3>
+                <p>Берёза, дуб — лучшие деревья для веников. В Бразилии у вас есть свои деревья из народной медицины. Они работают так же.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <h2 class="section-title">Путешествие вашего тела в четырёх этапах</h2>
+        <div class="steps">
+          <article class="card step">
+            <h3><span class="num">1</span>Подготовка</h3>
+            <img src="https://s10.iimage.su/s/19/g9bKMYjxAnDJyTBwdj8EMzibmRns1LqsqRsmiSW6G.png" alt="Подготовка к русской бане">
+            <div class="card-body">
+              <p>Вы переступаете порог баньки. Вы раздеваетесь, освобождаетесь от забот дня. Это уже начало трансформации.</p>
+              <p>Мастер подскажет, как дышать, как двигаться, как слушать своё тело.</p>
+            </div>
+          </article>
+
+          <article class="card step">
+            <h3><span class="num">2</span>Парение</h3>
+            <img src="https://s10.iimage.su/s/19/gl5psQHx6buwOT7ToSkaMwOU0g1zabcf76hsy1Ami.png" alt="Парение в русской бане">
+            <div class="card-body">
+              <p>Вы заходите в горячую комнату. Температура медленно поднимается. Ваше тело адаптируется.</p>
+              <p>Мастер работает с вениками. Это не просто массаж — это диалог тепла и вашего тела.</p>
+            </div>
+          </article>
+
+          <article class="card step">
+            <h3><span class="num">3</span>Охлаждение</h3>
+            <img src="https://s10.iimage.su/s/19/gSbX7eGxojFdGCSRKgn0OAPmI0UKAV0qi4kC3AZpY.png" alt="Охлаждение после русской бани">
+            <div class="card-body">
+              <p>После парилки — контраст. Холодный чан, душ или естественный водоём рядом.</p>
+              <p>Сосуды сокращаются. Кровообращение усиливается. Организм закаляется.</p>
+            </div>
+          </article>
+
+          <article class="card step">
+            <h3><span class="num">4</span>Восстановление и общение</h3>
+            <img src="https://s10.iimage.su/s/20/gHCSbHBxYCR01b7QPtE2a2KzobC49LBFNtIFGoYs2.png" alt="Восстановление и чай после бани">
+            <div class="card-body">
+              <p>Вы вышли из баньки. Ваше тело получило полную перезагрузку.</p>
+              <p>Мы пьём чай. Мы общаемся. Вы слушаете своё тело — как оно восстанавливается.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="wrap">
+        <h2 class="section-title">Истории тех, кто уже был в нашей бане</h2>
+        <div class="reviews">
+          <article class="review">
+            <img src="https://s10.iimage.su/s/19/geXISE7xTznhwUNXHar3nhuPpjY6ENyjWYlrUrh3z.png" alt="Карлос из Бразилиа">
+            <div>
+              <p>«Я приехал с болью в спине, как и многие люди в сорок пять лет. После баньки я чувствовал себя как после недельного отпуска. За два часа. Я теперь прихожу каждый месяц.»</p>
+              <b>— Карлос, Бразилиа</b>
+            </div>
+          </article>
+          <article class="review">
+            <img src="https://s10.iimage.su/s/19/gYKac2Lx0b1HYh2lf1vNuYAQYncaW6qpj0u77RGJn.png" alt="Фернанда из Гайаны">
+            <div>
+              <p>«Мне нужно было понять, что это такое русское парение. Я думала, это экстрим. Но это мягко. Это естественно. И это работает с моим телом лучше, чем любой спортзал.»</p>
+              <b>— Фернанда, Гайана</b>
+            </div>
+          </article>
+          <article class="review">
+            <img src="https://s10.iimage.su/s/20/ger2F0Jxd09CIJ6PvFB7Bl1A15yTZ4oaA6DZIJd6Z.png" alt="Педро из Джигояс">
+            <div>
+              <p>«В спа-центре вы платите деньги за релакс. Здесь вы платите деньги за то, чтобы ваше тело действительно изменилось. Это совсем другое.»</p>
+              <b>— Педро, Джигояс</b>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices">
+      <div class="wrap">
+        
+        <div class="info-grid">
+          <article class="info-card">
+            <h2 style="text-align:left;font-size:18px;margin:0 0 10px;color:var(--green);font-weight:900;text-transform:uppercase;letter-spacing:.02em;">Как это устроено</h2>
+            <p style="margin:0 0 14px;"><b>Что входит в сеанс:</b></p>
+            <p><b>Продолжительность:</b> два часа</p>
+            <ul>
+              <li>Переодевание и подготовка — пять минут</li>
+              <li>Парение с мастером — сорок-пятьдесят минут</li>
+              <li>Охлаждение и восстановление — пятнадцать-двадцать минут</li>
+              <li>Чай, отдых и общение — двадцать-тридцать минут</li>
+            </ul>
+            <p>Всё просто. Всё естественно.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>Цены:</h3>
+            <div class="price-row"><div class="price-icon">●</div><div class="price-content">Один человек<br><b>3 500 бразильских реалов</b></div></div>
+            <div class="price-row"><div class="price-icon">●●</div><div class="price-content">Пара, то есть двое<br><b>6 500 реалов</b></div></div>
+            <div class="price-row"><div class="price-icon">●●●</div><div class="price-content">Группа из 3–4 человек<br><b>2 500 реалов с человека</b></div></div>
+            <div class="price-row"><div class="price-icon">▰</div><div class="price-content">Экскурсия плюс баня, 4 часа<br><b>4 500 реалов с человека</b></div></div>
+            <p>Скидки на группы более пяти человек — уточняйте у нас.</p>
+          </article>
+
+          </div>
+
+        <div class="location-booking">
+          <article class="map-card">
+            <iframe
+              class="map-frame"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-47.6200%2C-14.1800%2C-47.3500%2C-13.9000&layer=mapnik&marker=-14.1350%2C-47.5100"
+              loading="lazy">
+            </iframe>
+            <div class="map-address">
+              <h3>Локация:</h3>
+              <p><b>Alto Paraíso de Goiás, GO, Brazil</b></p>
+              <p>Штат Гояс, Бразилия. Примерно триста километров от Бразилиа.</p>
+              <p><b>Легко добраться из:</b></p>
+              <ul>
+                <li>Бразилиа — три-четыре часа на машине</li>
+                <li>Гайаны — два-три часа</li>
+                <li>Других штатов Бразилии</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="info-card contact-bg" id="booking">
+            <h3>Как забронировать:</h3>
+            <div class="contact-line"><span class="circle">☎</span><span>Напишите нам на WhatsApp<br><b>+7 918 698 3093</b></span></div>
+            <div class="contact-line"><span class="circle">✈</span><span>Напишите нам в Telegram<br><b>@Pavel_Lisovtsov</b></span></div>
+            <div class="contact-line"><span class="circle">✉</span><span>Или заполните форму на сайте</span></div>
+            <p>Лучше забронировать за один-два дня. Группы на выходных бронируются очень быстро.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2 class="section-title">Часто задаваемые вопросы</h2>
+        <div class="faq-grid">
+          <details open>
+            <summary>Я никогда не был в русской бане. Это безопасно?</summary>
+            <p>Да, полностью безопасно. Температура в нашей парилке пятьдесят-шестьдесят градусов по Цельсию — это мягко, это не экстрим. Мастер проведёт вас через весь процесс.</p>
+          </details>
+          <details>
+            <summary>А если у меня проблемы со здоровьем?</summary>
+            <p>Баня противопоказана при острых воспалениях, высокой температуре, некоторых сердечных заболеваниях и при беременности. Посоветуйтесь с доктором перед визитом.</p>
+          </details>
+          <details>
+            <summary>Я смогу это сделать дома? Это очень дорого?</summary>
+            <p>Нет, это совсем не дорого. Нужна комната с печью, дрова, чан или водоём для охлаждения и веники из местных деревьев.</p>
+          </details>
+          <details>
+            <summary>Можно приходить с детьми?</summary>
+            <p>Да, можно. Мы рекомендуем с семи лет и старше. Маленьким детям нужно меньше времени в горячей комнате.</p>
+          </details>
+          <details>
+            <summary>Что нужно взять с собой?</summary>
+            <p>Только себя. Мы предоставляем полотенца, коврики, чай и всё необходимое. Если есть купальник или плавки — возьмите с собой.</p>
+          </details>
+          <details>
+            <summary>Сколько раз в неделю можно ходить в баню?</summary>
+            <p>Идеально — один раз в неделю. Некоторые люди ходят два раза в неделю. Ежедневно тоже возможно, но нужно привыкать постепенно.</p>
+          </details>
+          <details>
+            <summary>Это правда, что после баньки нельзя сразу выходить на улицу?</summary>
+            <p>После процедуры охлаждения лучше посидеть двадцать-тридцать минут, попить чай и дать телу восстановиться. Потом можно спокойно выходить.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-cta">
+      <div class="wrap">
+        <h2 class="section-title">Забронировать сеанс</h2>
+        <p>Напишите нам удобным способом. Мы подскажем свободное время, формат сеанса и подготовку перед первым визитом.</p>
+        <a class="btn" href="https://wa.me/79186983093?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D0%B5%D0%B0%D0%BD%D1%81%20%D0%B2%20%D0%B1%D0%B0%D0%BD%D0%B5" target="_blank">Забронировать</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Русская баня в Джигояс · Вода, огонь, дерево и твоё тело</div>
+  </footer>
+</body>
+</html>
 
